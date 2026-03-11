@@ -61,16 +61,16 @@ const AuthContext = createContext({
 export const AuthProvider = ({ children }) => {
   const [state, dispatch] = useReducer(reducer, initialState);
 
-  const login = async (email, password) => {
-    const { data } = await axios.post("/api/auth/login", { email, password });
+  const login = async (username, password) => {
+    const { data } = await axios.post("/api/auth/login", { username, password });
     const { accessToken, user } = data;
 
     setSession(accessToken);
     dispatch({ type: "LOGIN", payload: { user } });
   };
 
-  const register = async (email, username, password) => {
-    const { data } = await axios.post("/api/auth/register", { email, username, password });
+  const register = async (username, password) => {
+    const { data } = await axios.post("/api/auth/register", { username, password });
     const { accessToken, user } = data;
 
     setSession(accessToken);

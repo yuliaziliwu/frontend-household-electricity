@@ -1,78 +1,96 @@
-import Mock from "../mock";
+// import Mock from "../mock";
 
-// const JWT_SECRET = 'jwt_secret_key';
-// const JWT_VALIDITY = '7 days';
+// // const JWT_SECRET = 'jwt_secret_key';
+// // const JWT_VALIDITY = '7 days';
 
-const userList = [
-  {
-    id: 1,
-    role: "SA",
-    name: "Jason Alexander",
-    username: "jason_alexander",
-    email: "jason@ui-lib.com",
-    avatar: "/assets/images/face-6.jpg",
-    age: 25
-  }
-];
+// const userList = [
+//   {
+//     id: 1,
+//     role: "SA",
+//     name: "Jason Alexander",
+//     username: "jason_alexander",
+//     email: "jason@ui-lib.com",
+//     avatar: "/assets/images/face-6.jpg",
+//     age: 25
+//   }
+// ];
 
-// FOLLOWING CODES ARE MOCK SERVER IMPLEMENTATION
-// YOU NEED TO BUILD YOUR OWN SERVER
-// IF YOU NEED HELP ABOUT SERVER SIDE IMPLEMENTATION
-// CONTACT US AT support@ui-lib.com
+// // FOLLOWING CODES ARE MOCK SERVER IMPLEMENTATION
+// // YOU NEED TO BUILD YOUR OWN SERVER
+// // IF YOU NEED HELP ABOUT SERVER SIDE IMPLEMENTATION
+// // CONTACT US AT support@ui-lib.com
 
-Mock.onPost("/api/auth/login").reply(async (config) => {
-  try {
-    const { email } = JSON.parse(config.data);
-    const user = userList.find((u) => u.email === email);
+// Mock.onPost("/api/auth/login").reply(async (config) => {
+//   try {
+//     const { email } = JSON.parse(config.data);
+//     const user = userList.find((u) => u.email === email);
 
-    if (!user) return [400, { message: "Invalid email or password" }];
+//     if (!user) return [400, { message: "Invalid email or password" }];
 
-    const payload = { user: userList[0] };
-    return [200, payload];
-  } catch (err) {
-    console.error(err);
-    return [500, { message: "Internal server error" }];
-  }
-});
+//     const payload = { user: userList[0] };
+//     return [200, payload];
+//   } catch (err) {
+//     console.error(err);
+//     return [500, { message: "Internal server error" }];
+//   }
+// });
 
-Mock.onPost("/api/auth/register").reply((config) => {
-  try {
-    const { email, username } = JSON.parse(config.data);
-    const user = userList.find((u) => u.email === email);
+// Mock.onPost("/api/auth/register").reply((config) => {
+//   try {
+//     const { email, username } = JSON.parse(config.data);
+//     const user = userList.find((u) => u.email === email);
 
-    if (user) return [400, { message: "User already exists!" }];
+//     if (user) return [400, { message: "User already exists!" }];
 
-    const newUser = {
-      id: 2,
-      role: "GUEST",
-      name: "Unknown",
-      age: 25,
-      email: email,
-      username: username,
-      avatar: "/assets/images/face-6.jpg"
-    };
+//     const newUser = {
+//       id: 2,
+//       role: "GUEST",
+//       name: "Unknown",
+//       age: 25,
+//       email: email,
+//       username: username,
+//       avatar: "/assets/images/face-6.jpg"
+//     };
 
-    userList.push(newUser);
+//     userList.push(newUser);
 
-    const payload = { user: { ...newUser } };
-    return [200, payload];
-  } catch (err) {
-    console.error(err);
-    return [500, { message: "Internal server error" }];
-  }
-});
+//     const payload = { user: { ...newUser } };
+//     return [200, payload];
+//   } catch (err) {
+//     console.error(err);
+//     return [500, { message: "Internal server error" }];
+//   }
+// });
 
-Mock.onGet("/api/auth/profile").reply((config) => {
-  try {
-    const { Authorization } = config.headers;
-    if (!Authorization) {
-      return [401, { message: "Invalid Authorization token" }];
-    }
+// Mock.onGet("/api/auth/profile").reply((config) => {
+//   try {
+//     const { Authorization } = config.headers;
+//     if (!Authorization) {
+//       return [401, { message: "Invalid Authorization token" }];
+//     }
 
-    const payload = { user: userList[0] };
-    return [200, payload];
-  } catch (err) {
-    console.error(err);
-    return [500, { message: "Internal server error" }];
-  }
-});
+//     const payload = { user: userList[0] };
+//     return [200, payload];
+//   } catch (err) {
+//     console.error(err);
+//     return [500, { message: "Internal server error" }];
+//   }
+// });
+
+import api from "./__api__";
+
+export const loginUser = (data) => {
+  return api.post("/auth/login", data);
+};
+
+export const registerUser = (data) => {
+  return api.post("/auth/register", data);
+};
+
+export const setTariffUser = (data) => {
+  return api.post("/auth/set-tariff", data);
+};
+
+// export const registerUser = (data) => {
+//   return api.post("/auth/register", data);
+// };

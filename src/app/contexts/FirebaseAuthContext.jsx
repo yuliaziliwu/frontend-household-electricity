@@ -10,11 +10,11 @@ import {
   createUserWithEmailAndPassword
 } from "firebase/auth";
 // FIREBASE CONFIGURATION
-import { firebaseConfig } from "app/config";
+import { appConfig } from "app/config";
 // GLOBAL CUSTOM COMPONENT
 import Loading from "app/components/MatxLoading";
 
-const app = initializeApp(firebaseConfig);
+const app = initializeApp(appConfig);
 const auth = getAuth(app);
 
 const initialAuthState = {

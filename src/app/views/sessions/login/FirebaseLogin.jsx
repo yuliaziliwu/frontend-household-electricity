@@ -75,8 +75,8 @@ const FirebaseRoot = styled("div")(({ theme }) => ({
 
 // initial login credentials
 const initialValues = {
-  email: "jason@ui-lib.com",
-  password: "dummyPass",
+  username: "",
+  password: "",
   remember: true
 };
 
@@ -85,7 +85,7 @@ const validationSchema = Yup.object().shape({
   password: Yup.string()
     .min(6, "Password must be 6 character length")
     .required("Password is required!"),
-  email: Yup.string().email("Invalid Email address").required("Email is required!")
+  username: Yup.string().username("Invalid username address").required("username is required!")
 });
 
 export default function FirebaseLogin() {
@@ -93,12 +93,12 @@ export default function FirebaseLogin() {
   const navigate = useNavigate();
   const { state } = useLocation();
   const { enqueueSnackbar } = useSnackbar();
-  const { signInWithEmail, signInWithGoogle } = useAuth();
+  const { signInWithusername, signInWithGoogle } = useAuth();
 
   const handleFormSubmit = async (values) => {
     try {
       // alert(JSON.stringify(values, null, 4));
-      await signInWithEmail(values.email, values.password);
+      await signInWithusername(values.username, values.password);
       navigate(state ? state.from : "/");
       enqueueSnackbar("Logged In Successfully", { variant: "success" });
     } catch (error) {
@@ -173,15 +173,15 @@ export default function FirebaseLogin() {
                     <TextField
                       fullWidth
                       size="small"
-                      type="email"
-                      name="email"
-                      label="Email"
+                      type="username"
+                      name="username"
+                      label="username"
                       variant="outlined"
                       onBlur={handleBlur}
-                      value={values.email}
+                      value={values.username}
                       onChange={handleChange}
-                      helperText={touched.email && errors.email}
-                      error={Boolean(errors.email && touched.email)}
+                      helperText={touched.username && errors.username}
+                      error={Boolean(errors.username && touched.username)}
                       sx={{ mb: 3 }}
                     />
 

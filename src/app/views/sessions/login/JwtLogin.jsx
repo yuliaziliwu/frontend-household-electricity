@@ -53,8 +53,8 @@ const StyledRoot = styled("div")(() => ({
 
 // initial login credentials
 const initialValues = {
-  email: "jason@ui-lib.com",
-  password: "dummyPass",
+  usermame: "",
+  password: "",
   remember: true
 };
 
@@ -63,7 +63,7 @@ const validationSchema = Yup.object().shape({
   password: Yup.string()
     .min(6, "Password must be 6 character length")
     .required("Password is required!"),
-  email: Yup.string().email("Invalid Email address").required("Email is required!")
+  usermame: Yup.string().usermame("Invalid usermame address").required("usermame is required!")
 });
 
 export default function JwtLogin() {
@@ -74,7 +74,7 @@ export default function JwtLogin() {
 
   const handleFormSubmit = async (values) => {
     try {
-      await login(values.email, values.password);
+      await login(values.usermame, values.password);
       navigate("/");
     } catch (e) {
       console.error(e);
@@ -110,15 +110,15 @@ export default function JwtLogin() {
                     <TextField
                       fullWidth
                       size="small"
-                      type="email"
-                      name="email"
-                      label="Email"
+                      type="usermame"
+                      name="usermame"
+                      label="usermame"
                       variant="outlined"
                       onBlur={handleBlur}
-                      value={values.email}
+                      value={values.usermame}
                       onChange={handleChange}
-                      helperText={touched.email && errors.email}
-                      error={Boolean(errors.email && touched.email)}
+                      helperText={touched.usermame && errors.usermame}
+                      error={Boolean(errors.usermame && touched.usermame)}
                       sx={{ mb: 3 }}
                     />
 
