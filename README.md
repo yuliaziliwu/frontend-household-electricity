@@ -1,186 +1,142 @@
-<h1><a href="https://ui-lib.com/downloads/matx-react-dashboard/">Matx React Material Design Admin Dashboard Template</a></h1>
+# Household Electricity Usage Monitoring System
 
-<a href="https://matx-react-free.netlify.app/">
-  <img alt="Matx React Admin" src="https://ui-lib.com/blog/wp-content/uploads/2021/09/matx-github.png" />
-</a>
+## Deskripsi Sistem
 
-<p>MatX is a full-featured React Material UI Admin Dashboard template. MatX is built with React, Redux & Material UI We implemented all the features you might need to start a new Web application. The free version includes all Material UI components, Form elements, and validation, JWT authentication, Sign in, sign up pages,  Vertical navigation, Lazy loading, Code splitting.</p>
+Household Electricity Usage Monitoring System adalah aplikasi web yang digunakan untuk membantu pengguna memantau dan memperkirakan penggunaan listrik di rumah. Sistem ini memungkinkan pengguna mencatat perangkat elektronik yang dimiliki beserta konsumsi daya (watt), lalu melakukan pelaporan penggunaan listrik harian.
 
-<h2>Features</h2>
-<table>
-<tr>
-<th>MatX Free</th>
-<th>MatX Pro</th>
-</tr>
-<tr>
-<td>
-<a href="https://matx-react-free.netlify.app/">Live Preview</a> <br>
-<a href="https://ui-lib.com/downloads/matx-react-dashboard/">Download MatX</a>
-</td>
-<td>
-<a href="https://matx-react-pro.vercel.app">Live Preview</a> <br>
-<a href="https://ui-lib.com/downloads/matx-pro-react-admin/">Get MatX Pro</a>
-</td>
-</tr>
-<tr>
-<td valign="top">
-<ul>
-  <li>JWT authentication</li>
-  <li>Role based authentication</li>
-  <li>Lazy loading components</li>
-  <li>Code splitting</li>
-  <li>Dashboard Analytics</li>
-  <li>UI kits
-    <ul>
-      <li>Autocomplete</li>
-      <li>Buttons</li>
-      <li>Checkbox</li>
-      <li>Dialog</li>
-      <li>Expansion panel</li>
-      <li>Menu</li>
-      <li>Progress</li>
-      <li>Datetime picker</li>
-      <li>Radio</li>
-      <li>Switch</li>
-      <li>Slider</li>
-      <li>Snackbar</li>
-      <li>Data table</li>
-    </ul>
-  </li>
-  <li>Forms
-    <ul>
-      <li>Basic</li>
-      <li>Rich text editor</li>
-    </ul>
-  </li>
-  <li>eChart</li>
-  <li>Session pages
-    <ul>
-      <li>Sign in</li>
-      <li>Sign up</li>
-      <li>Forgot password</li>
-      <li>Error page</li>
-    </ul>
-  </li>
-  <li>Drag and drop</li>
-  <li>Google map</li>
-  <li>Utilities
-    <ul>
-      <li>Color</li>
-      <li>Spacing</li>
-      <li>Typography</li>
-      <li>Display</li>
-    </ul>
-  </li>
-  <li>Multi level menu</li>
-</ul>
-</td>
-<td valign="top">
-<ul>
-  <li>All features of Matx free +</li>
-  <li>Firebase authentication</li>
-  <li>Auth0 authentication</li>
-  <li>Horizontal navigation</li>
-  <li>Pages
-    <ul>
-        <li>Customer List</li>
-        <li>Customer View/Add/Edit</li>
-        <li>Product List</li>
-        <li>Customer View/Add/Edit</li>
-        <li>Order List</li>
-        <li>Order View/Add/Edit</li>
-        <li>Help center</li>
-        <li>FAQ</li>
-        <li>Pricings</li>
-        <li>User List/Grid/Row</li>
-    </ul>
+Data yang dimasukkan pengguna akan direkap oleh sistem dan ditampilkan dalam bentuk grafik dan tabel pivot. Di akhir bulan, sistem juga akan melakukan perhitungan estimasi biaya listrik berdasarkan penggunaan listrik yang telah dicatat.
 
-  </li>
-  <li>Forms
-    <ul>
-      <li>Order form</li>
-      <li>Invoice form</li>
-      <li>Property listing form</li>
-      <li>Single upload</li>
-      <li>Multiple upload</li>
-      <li>Wizard</li>
-    </ul>
-  </li>
-  <li>Working Apps
-    <ul>
-      <li>CRUD table</li>
-      <li>Shop/eCommerce</li>
-      <li>Scrum board</li>
-      <li>Invoice builder</li>
-      <li>Event calendar</li>
-      <li>Chat</li>
-      <li>Inbox</li>
-      <li>Todo</li>
-    </ul>
-  </li>
-  <li>Lists
-    <ul>
-      <li>Row/Grid List</li>
-      <li>Infinite scroll list</li>
-    </ul>
-  </li>
-  <li>Charts
-    <ul>
-      <li>eChart</li>
-      <li>Rechart</li>
-      <li>Victory chart</li>
-      <li>React vis</li>
-    </ul>
-  </li>
-  <li>Account setting</li>
-  <li>User profile</li>
-  <li>6 month support</li>
+Selain itu, sistem juga menyediakan edukasi terkait penghematan listrik dan rencana pengembangan fitur rekomendasi penghematan listrik berbasis AI.
 
-</ul>
-</td>
-</tr>
-</table>
+---
 
-<h2>Version 5 changes</h2>
+## Tujuan Sistem
 
-- Used Vite instead of CRA
+* Membantu pengguna mengetahui estimasi penggunaan listrik rumah tangga.
+* Memberikan gambaran konsumsi listrik melalui visualisasi data.
+* Membantu pengguna mengontrol penggunaan listrik agar lebih hemat.
+* Memberikan estimasi biaya listrik bulanan.
 
-<h2>Version 4 changes</h2>
+---
 
-- Updated all packages
-- Added Auth0 and Firebase authentication system
+## Alur Penggunaan Sistem
 
-<h2>Version 3 changes</h2>
+1. **Registrasi User**
+   User membuat akun menggunakan email pribadi.
 
-- Added Material UI – Styled api (v5)
-- Added Material UI updated components from MUI@version 5
-- Added React Apex Chart
-- Updated JWT authentication
-- Updated Charts
-- Removed CSS Utilities (replaced by MUI)
-- Removed SASS Integrigration (replaced by Styled API)
-- Removed Victory chart (Replaced by React Apex Chart)
+2. **Login User**
+   User login ke sistem menggunakan akun yang telah dibuat.
 
-<h2 id="availablescripts">Getting started</h2>
+3. **Input Ampere Listrik Rumah**
+   User memasukkan kapasitas listrik rumah (misalnya 900VA, 1300VA, dll).
 
-<p>In the project directory, you can run:</p>
+4. **Mendaftarkan Barang Elektronik**
+   User memilih kategori perangkat elektronik yang tersedia di sistem lalu memasukkan besar watt perangkat tersebut.
+   Setiap perangkat hanya perlu didaftarkan satu kali, tetapi dapat diedit atau ditambah kapan saja.
 
-<h3 id="npmstart"><code>npm run dev</code></h3>
+5. **Pelaporan Harian Penggunaan Listrik**
+   Setiap hari user melakukan input perkiraan penggunaan listrik berdasarkan perangkat yang digunakan pada hari sebelumnya.
 
-<p>Runs the app in the development mode.<br>
+6. **Rekapitulasi Data**
+   Sistem akan merekap data penggunaan listrik dan menampilkan:
 
-<p>The page will reload if you make edits.<br>
-You will also see any lint errors in the console.</p>
+   * Grafik penggunaan listrik
+   * Tabel pivot penggunaan listrik
 
-<h3 id="npmrunbuild"><code>npm run build</code></h3>
+7. **Perhitungan Bulanan**
+   Di akhir bulan sistem akan menghitung estimasi total penggunaan listrik dan memperkirakan biaya listrik bulanan.
 
-<p>Builds the app for production to the <code>build</code> folder.<br>
-It correctly bundles React in production mode and optimizes the build for the best performance.</p>
+---
 
-<p>The build is minified and the filenames include the hashes.<br>
-Your app is ready to be deployed!</p>
+## Fitur Sistem
 
-<h3>Download</h3>
-Download From <a href="https://ui-lib.com/downloads/matx-react-dashboard/">official website</a>
+### Autentikasi
 
-<h3>For questions and support mail us at <a href="mailto:support@ui-lib.com">support@ui-lib.com</a></h3>
+* Registrasi akun
+* Login
+* Lupa password
+* Edit profil
+
+### Manajemen Elektronik
+
+* Input kapasitas listrik rumah (CRUD)
+* Input daftar perangkat elektronik dan watt (CRUD)
+* Check harian penggunaan listrik (CRUD)
+
+### Dashboard
+
+* Edukasi penghematan listrik
+* Chart penggunaan listrik
+* Pivot data penggunaan listrik
+* Prediksi pembayaran listrik bulanan
+* Rekomendasi penghematan listrik (tentative)
+
+---
+
+## Teknologi yang Digunakan
+
+* Frontend: React.js
+* Template UI: Matx React
+* Backend: REST API
+* Database: SQL Database
+* Chart Visualization: Chart Library
+
+---
+
+## Cara Instalasi Project
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/username/repository-name.git
+```
+
+### 2. Masuk ke Folder Project
+
+```bash
+cd frontend
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Jalankan Aplikasi
+
+```bash
+npm start
+```
+
+Aplikasi akan berjalan di:
+
+```
+http://localhost:3000
+```
+
+---
+
+## Struktur Fitur Utama Sistem
+
+* Authentication Module
+* Electronic Device Management
+* Daily Electricity Usage Report
+* Dashboard Analytics
+* Monthly Electricity Cost Prediction
+
+---
+
+## Pengembangan Selanjutnya
+
+Beberapa fitur yang direncanakan untuk pengembangan selanjutnya:
+
+* Sistem rekomendasi penghematan listrik berbasis AI
+* Pengiriman laporan penggunaan listrik bulanan melalui email
+* Analisis penggunaan listrik berdasarkan pola penggunaan perangkat
+
+---
+
+## Penulis
+
+Project ini dibuat sebagai tugas akhir pengembangan sistem monitoring penggunaan listrik rumah tangga.
